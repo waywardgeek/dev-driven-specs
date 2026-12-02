@@ -29,8 +29,8 @@ Working inside Ensemble, Cadence and I continued improving both the agent and
 the book that teaches how to build it.
 
 I use **Development-Driven Specifications, not Spec-Driven Development**. The
-specification grows with the code. After a design conversation, we draft just
-the next chapter's TL;DR and exercises, then pair-program the implementation. I
+specification grows with the code. After a design conversation, we agree on the
+next useful increment, then pair-program the implementation and its graders. I
 steer; we test, correct mistakes and record what we learn. Once the implementation
 passes the exercise graders, we write the chapter's body from those notes. A
 fresh student agent then tests whether the chapter and graders teach enough to
@@ -53,7 +53,8 @@ You don't need a book outline: let your expertise and the development guide the 
 
 1. **Build something cool together.** Give your collaborator the
    [chapter-writing skill](skills/chapter-writing/SKILL.md). Discuss the next useful piece,
-   draft its TL;DR and exercises, then pair-program it. Listen to the explanations.
+    agree on its behavior, then pair-program it with independent graders. Listen to
+    the explanations.
    Ask questions. Steer the design. Test it. Become the expert.
 2. **Turn what you learned into a specification.** Have the AI capture the
    decisions, mistakes, lessons and reasons as you work. Once the code passes the
@@ -76,15 +77,54 @@ where you can question decisions, learn the system and retain knowledge after th
 agent's context is gone. Activate these skills as instructions; if your tool cannot,
 add their bodies to its persistent instructions rather than merely reading the files.
 
-The executing agent builds, tests and advances through
-the chapters itself; no separate coordinator is needed.
-You can author and code with the same collaborator; separate agents are an option,
-not a requirement. During authorized execution, advance without routine chapter
-approval and ask when a real ambiguity or authority boundary needs the human.
+The same executing agent builds, tests and advances through the authorized chapters;
+do not replace it with a fresh worker per chapter. Ordinary self-directed execution
+needs no separate coordinator. Reconstruction with privileged old-source comparison
+and grader migration has a distinct orchestrator role: it owns teaching and graders,
+while the builder alone edits its candidate and cannot read the old solution. Keep
+that access boundary real before claiming independent reconstruction. During an
+authorized whole-book execution, advance without routine chapter approval and ask
+when a real ambiguity or authority boundary needs the human.
 
 **Don't wait until you can specify the whole system. Start building. Learn enough
 to teach the next chapter. Then see whether another agent can build it from what
 you wrote.**
 
-Fork this repository, adapt the skills, and share what you learn. Pull requests
-are welcome, especially improvements earned by using the method.
+## Maintain existing systems through knowledge patches
+
+Use [knowledge-patch](skills/knowledge-patch/SKILL.md) for existing projects and
+libraries, alongside `coding` and `visible-reasoning`. A knowledge patch connects a
+requirement and its reasons to canonical source changes, verification, and teaching.
+Candidate code is welcome evidence; a code-only PR is not independently mergeable
+under this contribution policy. Bug reporters do not have to rewrite a book to
+contribute. Improvements earned by using these skills are especially useful.
+
+Maintain the working system and its regression checks without forcing every small
+fix to rebuild all historical chapter boundaries. A fix-it or crossover chapter
+can hold demonstrated corrections awaiting redistribution: explicit **spec-debt**.
+Before reconstruction, absorb that knowledge into construction chapters and
+exercises. The orchestrator then aligns graders just before each chapter, supervises
+the same builder across the assigned range, and compares passing results with the
+prior implementation before agreed completion. Grader amendments follow the
+contract, not the desire for a pass. The builder never receives old solution code.
+
+Keep library/project ownership, codebook revision, canonical source, execution
+provenance, verification limits and outstanding debt visible. Agent-executable books
+and recorded reconstruction matter; exclusively AI-written code and a particular
+agent vendor do not. Users can consume ordinary releases without reconstructing them.
+Implementation, release, absorption, reconstruction and promotion are distinct states.
+A planned comparison/correction phase is not permission to rerun an already accepted
+student without discussion or start a new reviewer campaign.
+
+## Skills
+
+- [Chapter writing](skills/chapter-writing/SKILL.md): develop, teach and test a new increment.
+- [Knowledge patch](skills/knowledge-patch/SKILL.md): maintain, absorb spec-debt and orchestrate reconstruction.
+- [Specification execution](skills/spec-execution/SKILL.md): build the assigned chapter/range with continuous ownership.
+- [Coding](skills/coding/SKILL.md): shared architecture and teaching-code standards.
+- [Visible reasoning](skills/visible-reasoning/SKILL.md): explanations that make work reconstructible.
+- [Code review](skills/codebook-code-reviewer/SKILL.md): one consolidated implementation review.
+- [Text review](skills/codebook-text-reviewer/SKILL.md): one consolidated teaching review.
+
+Fork this repository, adapt the skills, and share what you learn through knowledge
+patches. An implementation change is not a substitute for its reasons and teaching.

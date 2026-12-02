@@ -20,6 +20,16 @@ fresh student reproduce the work without seeing an existing solution. Keep the
 human informed while decisions can still be steered; do not hide the learning in
 workers or replace engineering with a plausible outline.
 
+## Choose authoring or maintenance deliberately
+
+This skill develops a new increment and proves its teaching through a fresh student.
+For upgrades to an existing canonical system, use `knowledge-patch` to capture
+current-system fixes and spec-debt without forcing an immediate rewrite of every
+chapter boundary. For reconstruction after absorption, teaching and exercises are
+revised first; the orchestrator aligns existing graders at each chapter's entry.
+That deferred migration does not replace the graders developed alongside a new
+reference increment here, or the regression checks needed for a current-system fix.
+
 ## 1. Agree on the next useful increment
 
 Ask what to build next, inspect the starting code and relevant earlier teaching,
@@ -64,6 +74,69 @@ skills, asks questions, reads tests, runs the cumulative checks, and recognizes
 completion. They are not private production checklists for the author. Keep the
 author's reviewer choreography and draft-management notes in the authoring skill
 or clearly separate development notes.
+
+### Start with the shared vocabulary and mental map
+
+Data-structure diagrams and their class descriptions are the reader's shared
+vocabulary and mental map, not decoration. Before asking the reader to follow
+algorithms, show what the system remembers, how its objects relate, and who is
+responsible for their lifetimes. Use the actual demonstrated model, not a
+speculative architecture or a simplified ownership tree that hides relationships.
+
+For a chapter introducing classes or relationships, use this opening order:
+
+1. Chapter title.
+2. Class/data-structure diagram or related diagrams, immediately after the title.
+3. Adjacent brief descriptions of each new class: what it represents, why it
+   exists, and its ownership or value-like role. Explain changed existing classes
+   when their new relationships are the subject of the chapter.
+4. **Introduction**, when there is opening narrative or author experience. Keep
+   that prose distinct from the class guide; do not let it run directly into the
+   inventory. Do not invent an empty introduction where none is needed.
+5. **TL;DR**, followed by construction teaching, exercises and Take it for a Spin.
+
+A chapter with no new model vocabulary or relationships needs no artificial
+figure. Include previously introduced classes whenever they are endpoints of a
+new relationship. Keep related figures together; split a crowded model into
+readable views rather than shrinking labels until the printed diagram is useless.
+
+**Every model relationship must be drawn somewhere in the book, exactly once,
+preferably in the chapter where it is introduced.** Classes may recur across
+figures; relationships must not be repeated merely for context. Cover strong
+ownership, non-owning links, stored value relationships, semantic/invalidation
+dependencies and actual type inheritance, not just the convenient subset that
+forms a tree. Multiple parents must remain visible. Maintain a small relationship
+inventory or equivalent source-checked coverage mechanism so omissions and
+duplicates can be detected as the model grows. Account for both ends of a
+relationship, but do not draw a duplicate reverse arrow just to show a maintained
+back-reference; explain those reverse links in the guide or relationship companion.
+
+Teach the notation once up front, normally in Chapter 0, with a small worked
+example and an explanation of how to read it. A clearly identified fictional
+example can teach the notation without duplicating actual model relationships.
+Distinguish ownership strength from multiplicity: a heavier solid line can own
+one child or many; open and filled arrowheads distinguish one slot from many.
+An open head alone does not establish whether absence is permitted. Use thinner
+dashed lines for non-owning links and distinct notation for stored value data and
+invalidation dependencies. Keep heavy lines narrow enough that open arrowheads
+remain visibly hollow. Do not repeat the full legend at every chapter opening.
+Omit labels that merely repeat destination class names; retain labels that explain
+roles or distinguish parallel relationships.
+
+When actual derived types are introduced, add a separate type-hierarchy view
+where useful. Clearly distinguish “is a kind of” from “holds, depends on, or owns.”
+Inheritance notation must not reuse the notation for semantic dependencies. A
+tagged node with operation kinds is not a subclass hierarchy; do not invent derived
+types to fill a diagram. Explain value-like types without fabricating ownership
+or holder back-references for them.
+
+Verify diagrams against actual declarations and lifecycle operations; declaration
+types alone do not establish ownership or invalidation behavior. Inspect rendered
+figures at the intended reading/print size, including label legibility, hollow
+arrowheads, overlapping edges, and placement beside the class guide. If diagrams
+or chapter inserts are generated, change their source/generator and check that
+regeneration preserves the format and author prose. Source validation is not a
+substitute for looking at the rendered page.
 
 ### Independent, visible graders
 
@@ -203,7 +276,14 @@ incorporate feedback and clarification notes into the teaching and report the
 actual result. Clarification-assisted success is useful success, not unassisted
 proof that the original text was complete.
 
-**Never rerun a passing student without discussing it with the human.** Do not invent
+**Never rerun a passing student without discussing it with the human.**
+A separately authorized reconstruction-with-comparison plan may include an initial
+pass, comparison, and correction/regrading before final completion. Establish that
+boundary before launch using `knowledge-patch`; do not retrofit it onto a successful
+ordinary trial. The orchestrator returns requirements and reasons, never an old
+solution patch, and the builder retains implementation ownership.
+
+For ordinary chapter trials: Do not invent
 new gates or reviewer campaigns after success. If the human explicitly instructs
 comparison with an older solution, the orchestrator may identify its better ideas,
 incorporate accepted lessons into chapter prose and graders, and organize the
@@ -220,13 +300,43 @@ Address feedback within scope; do not add work merely to collect more evidence.
 A separately authorized whole-book execution has its own continuation boundary;
 it need not stop for routine per-chapter approval.
 
+### Commit the completed chapter before starting the next
+
+At the completed chapter boundary, create a scoped Git commit of the reference
+implementation, teaching, public graders/fixtures, and relevant verification
+records before editing the next chapter. Do not let completed chapters accumulate
+only in an uncommitted working tree. This is part of chapter completion, not an
+optional publication step. Record the commit ID and actual verification limits;
+if human walkthrough acceptance is pending but advancement is authorized, say so
+in the record rather than claiming that acceptance occurred.
+
+Inspect the working tree and staged diff first. Preserve unrelated work, exclude
+credentials, private agent state, caches and build products, and stage explicit
+paths or reviewed hunks rather than indiscriminately adding everything. A commit
+must describe its real scope; do not label unfinished next-chapter changes as a
+completed earlier chapter. If work is already interleaved and no verified earlier
+snapshot exists, ask the human how to package it rather than silently rebuilding
+history or replacing the reference with a student's reconstruction. Verify the
+commit and remaining working-tree state. Committing does not authorize pushing,
+publication, installation or restart; explicit restrictions still take priority.
+
 ## Crossover closes the learning loop
 
 Include a crossover chapter for human use after book execution. Every fix must be
 explained there: observed problem, cause or uncertainty, correction and reason, and
 actual checks. Code changes, private notes, and a passing test alone are not enough.
-Before the next execution, integrate each lesson into the construction chapters,
-exercises, and graders that should have prevented it; record where it went.
+A substantial architectural correction may use a fix-it chapter. These are useful
+staging records of demonstrated learning, not mistakes the next builder must repeat.
+
+A verified current-source fix may precede redistribution of its teaching. Record
+that state as spec-debt, linking the accepted implementation and regression evidence
+to the pending lesson. Use `knowledge-patch` to manage it without compulsory immediate
+reconstruction of all historical stages. Before the next execution, absorb each
+lesson into the relevant construction chapters and exercises and remove superseded
+active instructions; retain the historical explanation and destination links.
+Existing graders may be migrated just in time at each chapter entry under the
+orchestrator's authority, with public contracts and reasons for amendments. Do not
+claim stale graders certify revised requirements.
 
 During an orchestrated reconstruction or trial, the student/builder still owns
 implementation edits. Any return to direct pair-programming must be an explicit
